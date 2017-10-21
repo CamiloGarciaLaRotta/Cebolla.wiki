@@ -1,2 +1,3 @@
-* We can ssh into many unique `cs.mgill` machines using hostnames of the form `cs-NNN.mcgill.ca`
+
 * Useful paper on onion routing: https://www.onion-router.net/Publications/IH-1996.pdf
+* We will use the lab2-NN.cs.mcgill.ca` machines as the nodes in our netowrk.  We will use `cs-1.cs.mcgil.ca` as our destination node for testing the network.
