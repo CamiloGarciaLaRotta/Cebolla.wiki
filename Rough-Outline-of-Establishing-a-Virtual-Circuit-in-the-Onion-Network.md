@@ -14,7 +14,7 @@ The directory node then constructs a path.  It already has a complete list of th
 ```json
 {
   "type": "path_response",
-  "pubkey_encrypted_path": "<the pubkey encrypted path>"
+  "pubkey_encrypted_path": "<path encrypted with originator pubkey>"
 }
 ```
 After decryption by the originator, the path should be some json similar to the following (for easy parsing into a python list):
