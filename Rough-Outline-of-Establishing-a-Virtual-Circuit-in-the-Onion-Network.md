@@ -31,7 +31,7 @@ After decryption by the originator, the path should be some json similar to the 
 Now that the originator has a path through the onion network, it must establish the virtual circuit along that path.
 
 ## Establishing a Virtual Circuit Along a Given Path
-'Establish a virtual circuit along a path' is really just securely doing the following:
+'Establishing a virtual circuit along a path' is really just securely doing the following:
 
 1. Make TCP connections between all adjacent nodes in the path
 2. All nodes in the path share symmetric keys with originator
