@@ -1,0 +1,1 @@
+This wiki section will outline how the encryption functions work.
