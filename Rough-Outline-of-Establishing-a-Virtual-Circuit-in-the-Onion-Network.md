@@ -7,7 +7,7 @@ To get a path from the directory node, the originator sends the directory node a
 ```json
 {
   "type": "path_request",
-  "pubkey" : "<the pubkey>"
+  "pubkey" : "<originator pubkey>"
 }
 ```
 The directory node then constructs a path.  It already has a complete list of the (domain-name, public-key) tuples of all the nodes on the network, so it merely has to choose *k* of them without replacement (where k is the path length).  After constructing the path, it encodes the path as a list in json and responds to the originator with a message along the lines of:
