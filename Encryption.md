@@ -4,6 +4,19 @@ The forward onion protocol was simulated today, and it looks like it works! You 
 
 ---
 
+Dependencies
+============
+Some systems may not have some python modules that are being used to implement cryptography installed (thankfully it looks like the Trottier machines do). Here's a list of dependencies:
+* [PyCrypto](https://pypi.python.org/pypi/pycrypto)
+    - Used to implement AES and to generate random numbers
+    - Install by `# pip install pycrypto`
+    - Alternatively, some linux distros have packages for it:
+        - Gentoo: `# emerge dev-python/pycrypto`
+        - Debian-based: `# apt-get install python-crypto`
+        - Arch Linux: `# pacman -S python-pycrypto` or via a [PKGBUILD](https://aur-dev.archlinux.org/packages/python-pycrypto/)
+
+---
+
 The rest of this wiki section will outline how the encryption functions work. It will be organized in a top-down manner, where the sections closer to the top of the page describe more abstract implements.
 
 Onioning
