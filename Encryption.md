@@ -13,7 +13,7 @@ Some systems may not have some python modules that are being used to implement c
     - Alternatively, some linux distros have packages for it:
         - Gentoo: `# emerge dev-python/pycrypto`
         - Debian-based: `# apt-get install python-crypto`
-        - Arch Linux: `# pacman -S python-crypto` or via a [PKGBUILD](https://aur-dev.archlinux.org/packages/python-pycrypto/)
+        - Arch Linux: `# pacman -S python-crypto` or with [this PKGBUILD](https://aur-dev.archlinux.org/packages/python-pycrypto/) from the AUR
 
 ---
 
