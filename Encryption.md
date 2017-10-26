@@ -219,17 +219,22 @@ The implementation of encryption abstractions, specifically for automating AES e
 
 <a name="crypto-aes" href="#"></a>
 ### AESProdigy
-The `AESProdigy` class is used to abstract the process of AES encryption. It has one member variable, `key`, that associates a symmetric key to the encryption and decryption processes. Its interface is shown below.
+The `AESProdigy` class is used to abstract the process of AES encryption. 
 
-#### __init__(self, key, iv)
-* `key`: The symmetric key to be used for encryption and/or decryption. It is a byte string.
-* `iv`: The initialization vector used for the encryption and decryption. It is a byte string.
+#### Member Variables
+* `key`: A byte string representing the symmetric key to be used (16 bytes long)
+* `iv`: A byte string representing the initialization vector to be used (16 bytes long). See [Forward Onion](#forwardonion)
 
-#### encrypt(self, message)
+#### Methods
+##### __init__(self, key, iv)
+* `key`: The symmetric key to be used for encryption and/or decryption. It is a byte string of 16 bytes.
+* `iv`: The initialization vector used for the encryption and decryption. It is a byte string of 16 bytes.
+
+##### encrypt(self, message)
 * `message`: Plaintext string to be encrypted
 * returns a base64-encoded ciphertext of `message`, encrypted with `self.key`
 
-#### decrypt(self, cipher)
+##### decrypt(self, cipher)
 * `cipher`: Ciphertext string to be decrypted
 * returns the decrypted ciphertext, which was decrypted with `self.key`
 
