@@ -13,6 +13,7 @@ Table of Contents
         * [Onion Node](#onion-node)
     * [Encryption](#crypto)
         * [AESProdigy](#crypto-aes)
+* [Testing](#testing)
 
 <a name="news" href="#"></a>
 News
@@ -231,3 +232,14 @@ The `AESProdigy` class is used to abstract the process of AES encryption. It has
 #### decrypt(self, cipher)
 * `cipher`: Ciphertext string to be decrypted
 * returns the decrypted ciphertext, which was decrypted with `self.key`
+
+---
+
+<a name="testing" href="#"></a>
+Testing
+=======
+Unit tests are being written in the `stealth/test.py` file. They can be run automatically with `$ python stealth/test.py`. The tests currently are:
+* `test_forward_onion()`
+Generates a large, random message and proceeds to carry out a forward onion process with synthetic nodes in an array. Test passes when the exit node decrypts and finds that the plaintext is equivalent to the randomly-generated message.
+
+Additionally, `stealth/forwardonion.py` allows you to enter your own messages and destination addresses and watch the forward onion process.
