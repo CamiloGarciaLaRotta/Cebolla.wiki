@@ -151,30 +151,61 @@ The implementation of the onion creation and management routines may be found in
 
 <a name="onion-orig" href="#"></a>
 ### Originator
-The `Originator` class has one member variable, `path`, which is retrieved from communication with the directory node. It is an array of address-symmetric key 2-tuples. 
-Currently, its interface looks like:
+The `Originator` object is used to handle the creation of the onion, setting up shared symmetric keys, and decrypting the response. 
 
-#### create_onion(self, msg, dst)
+#### Member Variables
+* `key`: A byte string representing the Originator's symmetric key
+* `path`: An array of `(address, symmetric key)` tuples representing the addresses and symmetric keys of the nodes in the communication path
+* `gens`: An array of random number generators used to generate random shared initialization vectors with the nodes in the communication path
+* `rng`: A random number generator used to generate random initialization vectors for the first node in the path to decrypt padding
+
+#### Methods
+##### create_onion(self, msg, dst)
 * `msg`: The plaintext message that the originator wants to send
 * `dst`: The address of the intended receiver of the message
 * returns a `JSONMessage` object destined for the first node in the path with the encryption-layered message.  
 
 The `create_onion()` function applies layered encryption with the symmetric keys of the nodes in the message's path. 
 
-<a name="onion-node" href="#"></a>
-#### OnionNode
-The `OnionNode` will be used for each circuit that a particular onion node is involved in, to peel off layers of encryption. Its only member value is a `key` string, representing the `OnionNode`'s corresponding symmetric key. Its interface is shown below:
+##### add_layer(self, msg, node, first)
+* `msg`: The message string to include in the layer (the contents associated with "data")
+* `node`: The index in the path of the node that can decrypt the new layer
+* `first`: A boolean to distinguish the innermost layer (changes the value of "type")
 
-#### set_key(self, key)
+The `add_layer()` function applies a new layer of encryption on top of the `msg` parameter. `create_onion()` iteratively calls this method on its output.
+
+<a name="onion-node" href="#"></a>
+### OnionNode
+The `OnionNode` will be used for each circuit that a particular onion node is involved in, to peel off layers of encryption and to encrypt and propagate responses back towards the Originator.
+
+#### Member Variables
+* `key`: A byte string representing the Onion Node's symmetric key
+* `prevKey`: A byte string representing the symmetric key of the previous node in the communication path
+* `rng`: A random number generator shared with the Originator to generate random initialization vectors for decrypting data in the forward onion and encrypting data in the backward onion
+* `prevrng`: A random number generator shared with the previous node in the communication path to generate random initialization vectors for decrypting the padding added by the previous node
+* `nextrng`: A random number generator shared with the next node in the communication path to generate random initialization vectors for encrypting padding before sending it to the next node
+
+#### Methods
+##### set_key(self, key)
 * `key`: A symmetric key string
 
-This function sets the symmetric key of an `OnionNode`.
+This function sets the symmetric key of an `OnionNode`. It also sets the seed of the random number generator that it will use to encrypt the padding that it adds on to a message after peeling off a layer.
 
-#### peel_layer(self, cipher)
+##### set_prev_key(self, key)
+* `key`: A symmetric key string
+
+This function sets the value of `prevKey`, the symmetric key of the previous node in the circuit. It also sets the seed for the random number generator used to generate the initialization vector for decrypting the padding added by the previous node.
+
+##### set_seed(self, seed)
+* `seed`: A byte string used as a seed for a random number generator
+
+This function sets the seed for the random number generator that will be used to generate random initialization vectors for encrypting and decrypting message data. 
+
+##### peel_layer(self, cipher)
 * `cipher`: Ciphertext string that is sent to an onion node
 * returns a dictionary representing the decrypted data. This data was a previously-encrypted `JSONMessage`, so it has the address of the next node in the path and the encrypted data to send to it.
 
-The `peel_layer()` function removes a layer of encryption and provides the `OnionNode` with enough information to send the message over to the next `OnionNode` in the path.
+The `peel_layer()` function removes a layer of encryption and provides the `OnionNode` with enough information to send the message over to the next `OnionNode` in the path. It also handles padding what it decrypts and encrypting the result to securely pass fixed-with ciphers.
 
 <a name="crypto" href="#"></a>
 Encrypting
@@ -189,8 +220,9 @@ The implementation of encryption abstractions, specifically for automating AES e
 ### AESProdigy
 The `AESProdigy` class is used to abstract the process of AES encryption. It has one member variable, `key`, that associates a symmetric key to the encryption and decryption processes. Its interface is shown below.
 
-#### __init__(self, key)
-* `key`: The symmetric key to be used for encryption and/or decryption
+#### __init__(self, key, iv)
+* `key`: The symmetric key to be used for encryption and/or decryption. It is a byte string.
+* `iv`: The initialization vector used for the encryption and decryption. It is a byte string.
 
 #### encrypt(self, message)
 * `message`: Plaintext string to be encrypted
