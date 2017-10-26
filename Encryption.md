@@ -65,7 +65,7 @@ An onion network is made up of several onion nodes and a directory node. The dir
 Here's how communicating through the onion network works:
 1. The Originator contacts the Directory Node and receives an ordered list of 3 `(domain, public key)` pairs, corresponding to the onion nodes in the communication path that the Directory Node has chosen.
 2. The Originator generates 3 random keys that will be used for symmetric cryptography and stores them.
-3. The Originator communicates these random keys with the nodes in the communication path via the circuit establishment protocol.
+3. The Originator communicates these random keys with the nodes in the communication path via the [circuit establishment protocol](../Home).
 4. The Originator creates the *initial onion*, by layering symmetric encryption with the keys generated in step 3 in reverse order on the message he wants to send. This is done in such a way that each node in the network decrypts once and sends the output along, and when the exit node decrypts the output will be the plaintext message.
 5. After each node decrypts their layer and sends the message along, they wait for a response.
 6. Upon receiving a response, a node encrypts the response with his symmetric key and sends the output back to the node that is connected to (the previous node in the path).
