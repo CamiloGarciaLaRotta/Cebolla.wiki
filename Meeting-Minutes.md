@@ -29,3 +29,17 @@ Core design notions for the onion routing implementation:
    * For when VC is no longer available
    * Sent by initiator to responder, its preformed by initiator with all info required by responder to setup a VC
 - **EXTRAS**: TTL and Duplicate handling
+
+### Meeting #2
+
+Procedure for testing:
+	1. Initial script for setting up nodes.
+	2. Run specific code (python file).
+        3. Read log files or use wire shark for debugging.
+
+Setting up nodes:
+	Procedure:
+		1. Remote login to one node.
+		2. From the first node, SSH in a loop to all the other nodes.
+		3. Delete and then clone the code from the specified branch repository onto all the nodes.
+	Notes: The script will take command line arguments for which branch to clone and what port to use.
