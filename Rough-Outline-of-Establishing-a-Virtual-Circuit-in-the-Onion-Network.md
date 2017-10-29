@@ -1,3 +1,7 @@
+## UPDATE
+this page is out of date.  the originator does not send his own public key to anyone.  this article will be fixed.
+
+
 ***** Please note that all json formats are merely rough sketches and are not intended to be exact protocol definitions *****
 
 Before being able to establish a virtual circuit through the Onion Network, the originator must retrieve a *path* from the directory node.  A path is an ordered list of (domain-name, public-key) tuples, where each tuple corresponds to a node in the path.
