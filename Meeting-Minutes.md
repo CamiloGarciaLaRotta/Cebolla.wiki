@@ -30,12 +30,12 @@ Core design notions for the onion routing implementation:
    * Sent by initiator to responder, its preformed by initiator with all info required by responder to setup a VC
 - **EXTRAS**: TTL and Duplicate handling
 
-### Meeting #2
+### Meeting #3
 
 Procedure for testing:
-	1. Initial script for setting up nodes.
-	2. Run specific code (python file).
-        3. Read log files or use wire shark for debugging.
+1. Initial scripts for setting up nodes.
+2. Run specific code (python file).
+3. Read log files or use wire shark for debugging.
 
 Setting up nodes:
 	Procedure:
