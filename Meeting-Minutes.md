@@ -32,14 +32,14 @@ Core design notions for the onion routing implementation:
 
 ### Meeting #3
 
-Procedure for testing:
-1. Initial scripts for setting up nodes.
-2. Run specific code (python file).
-3. Read log files or use wire shark for debugging.
+- Procedure for testing:
+   1. Initial scripts for setting up nodes.
+   2. Run specific code (python file).
+   3. Read log files or use wire shark for debugging.
 
-Setting up nodes:
-	Procedure:
-		1. Remote login to one node.
-		2. From the first node, SSH in a loop to all the other nodes.
-		3. Delete and then clone the code from the specified branch repository onto all the nodes.
-	Notes: The script will take command line arguments for which branch to clone and what port to use.
+- Setting up nodes:
+   - Procedure:
+      1. Remote login to one node.
+      2. From the first node, SSH in a loop to all the other nodes.
+      3. Delete and then clone the code from the specified branch repository onto all the nodes.
+   - Notes: The script will take command line arguments for which branch to clone and what port to use.
