@@ -1,7 +1,7 @@
 ## Which remote hosts (machines) to deploy to
 
 * We will use the `lab2-NN.cs.mcgill.ca` machines as the nodes in our network, where `NN` takes on any range of values (you choose when you test or run our code) from 1 to 50.
-* We will use `cs-1.cs.mcgill.ca` as our directory node and `cs-2.cs.mcgil.ca` as our destination node for testing the network.  If necessary, we will use `cs-10.cs.mcgill.ca` as the originator.
+* We will use `cs-1.cs.mcgill.ca` as our directory node and `cs-2.cs.mcgill.ca` as our destination node for testing the network.  If necessary, we will use `cs-10.cs.mcgill.ca` as the originator.
 
 ## What ports to use for listening TCP
 
