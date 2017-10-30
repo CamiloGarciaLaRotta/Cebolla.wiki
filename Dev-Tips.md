@@ -23,6 +23,6 @@ This will let us all run different code on the same servers at the same time wit
 
 The McGill firewall prevents us from connecting to one of its remote hosts over non-standard TCP ports like were doing (it probably stops a bunch more too).  To get around this, we should run the originator code on a computer inside the McGill network.  For convention, let's pick `cs-10.cs.mcgill.ca`.
 
-## Random Possibly Useful Info
+## Misc
 
 * Useful paper on onion routing: https://www.onion-router.net/Publications/IH-1996.pdf
