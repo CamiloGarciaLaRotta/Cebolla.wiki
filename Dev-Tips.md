@@ -17,6 +17,8 @@ We have 7 group members (in alphabetical order by last name):
 
 so port 5551, 5552, 5553, 5554, 5555, 5556, and 5557, respectively.
 
+This will let us all run different code on the same servers at the same time without interference.
+
 ## The McGill firewall
 
 It looks like McGill network computers don't receive any traffic from the outside world if it's not on the standard ports (and  maybe some other conditions, dunno).  So, the Client/Originator must be a computer *inside* the McGill network.  We should stick to one remote host in particular, let's say `cs-10.cs.mcgill.ca`.
