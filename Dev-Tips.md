@@ -21,7 +21,7 @@ This will let us all run different code on the same servers at the same time wit
 
 ## The McGill firewall
 
-It looks like McGill network computers don't receive any traffic from the outside world if it's not on the standard ports (and  maybe some other conditions, dunno).  So, the Client/Originator must be a computer *inside* the McGill network.  We should stick to one remote host in particular, let's say `cs-10.cs.mcgill.ca`.
+The McGill firewall prevents us from connecting to one of its remote hosts over non-standard TCP ports like were doing (it probably stops a bunch more too).  To get around this, we should run the originator code on a computer inside the McGill network.  For convention, let's pick `cs-10.cs.mcgill.ca`.
 
 ## Random Possibly Useful Info
 
