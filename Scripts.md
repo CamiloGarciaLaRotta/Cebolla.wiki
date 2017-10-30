@@ -5,7 +5,7 @@
 *NOTE: you must run the relevant `shutdown` script before you can rerun the desired `deploy` script*
 
 ## `directory/deploy_directory.sh`
-As the name implies, this script deploys the `directory.py` file to [the server specified in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to) and runs it.  The behaviour of this script is specified by its helpstring (which you will see if you fail to pass it args correctly):
+As the name implies, this script deploys the `directory.py` file to the server specified [in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to) to listen on the port specified by the `port` argument and runs it.  Please use port numbers as described [in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#what-ports-to-use-for-listening-tcp).  The behaviour of this script is specified by its helpstring (which you will see if you fail to pass it args correctly):
 ```
 deploy_directory.sh usage:
 
@@ -23,7 +23,7 @@ What it does:
 ```
 
 ## `directory/shutdown_directory.sh`
-As the name implies, this script will kill the `directory.py` process running on [the server specified in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to).  Its behaviour is specified by its helpstring (which you will see if you fail to pass it args correctly):
+As the name implies, this script will kill the `directory.py` process running on the server specified [in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to) and listening on the port specified by the `port` argument.  Its behaviour is specified by its helpstring (which you will see if you fail to pass it args correctly):
 
 ```
 shutdown_directory.sh usage:
@@ -36,7 +36,7 @@ What it does:
 login to cs-1.cs.mcgill.ca and kill the directory.py running on the port specified
 ```
 ## `onion_router/deploy_onion_routers.sh`
-As the name implies, this script deploys the `onion_router.py` file to [the servers specified in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to) and the `maxNodes` argument and runs it on each of those servers on the port specified by the `port` argument.  The behaviour of this script is specified by its helpstring (which you will see if you fail to pass it args correctly):
+As the name implies, this script deploys the `onion_router.py` file to the servers specified [in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to) and the `maxNodes` argument and runs it on each of those servers to listen on the port specified by the `port` argument.  Please use port numbers as described [in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#what-ports-to-use-for-listening-tcp).  The behaviour of this script is specified by its helpstring (which you will see if you fail to pass it args correctly):
 ```
 deploy_onion_routers.sh usage:
 
@@ -59,7 +59,7 @@ endfor
 ```
 
 ## `onion_router/shutdown_onion_routers.sh`
-As the name implies, this script will kill the `onion_router.py` process running on [the servers specified in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to) and the `maxNodes` argument on the port specified by the `port` argument.  The behaviour of this script is specified by its helpstring (which you will see if you fail to pass it args correctly):
+As the name implies, this script will kill the `onion_router.py` process running on the servers specified [in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to) and the `maxNodes` argument on the port specified by the `port` argument.  Please use port numbers as described [in the Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#what-ports-to-use-for-listening-tcp).  The behaviour of this script is specified by its helpstring (which you will see if you fail to pass it args correctly):
 
 ```
 shutdown_onion_routers.sh usage:
