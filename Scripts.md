@@ -77,23 +77,3 @@ endfor
 
 *note that ^C will go to the next iteration of the loop
 ```
-
-## `scripts/loopclone.sh`
-This script will login to all the onion router servers as specified by the [Dev-Tips wiki page](/CamiloGarciaLaRotta/Cebolla/wiki/Dev-Tips#which-remote-hosts-machines-to-deploy-to) and the `maxNodes` argument and will clone the Cebolla repo to the directory specified by the `dirCebolla` argument.  The behaviour of this script is specified by its helpstring (which you will see if you fail to pass it args correctly):
-
-```
-loopclone.sh usage:
-
-loopclone.sh -u <user> -m <maxNodes> -d <dirCebolla>
- @param user         the username to be used to login to the remote host
- @param maxNodes     the number of onion routing nodes in the network
- @param dirCebolla   the path to the dirCebolla directory
-
-What it does:
-for i in [1 ... maxNodes]
- 1. login to a mcgill machine (specifically lab2-i.cs.mcgill.ca)
- 2. git clone Cebolla to dirCebolla
-endfor
-
-Inside the loop, the SIGINT signal (^C) goes to next iteration of loop
-```
