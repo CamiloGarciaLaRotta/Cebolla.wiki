@@ -1,6 +1,6 @@
 *NOTE: all these scripts fail silently because I have designed them to be quiet and non-interactive for ease of use and speed of use.  You should make sure they work for you the first time you use them, i.e. by using a small argument for `maxNodes` and manually logging into those servers to make sure it all worked*
 
-*NOTE: you must run `loopclone.sh` once before you can start using the `deploy` scripts*
+*NOTE: you must clone onto server before you can start using the `deploy` scripts*
 
 *NOTE: you must run the relevant `shutdown` script before you can rerun the desired `deploy` script*
 
