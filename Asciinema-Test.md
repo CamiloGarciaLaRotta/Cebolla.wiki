@@ -1,1 +1,0 @@
-[![asciicast](https://asciinema.org/a/117813.png)](https://asciinema.org/a/117813)
