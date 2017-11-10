@@ -45,8 +45,7 @@ Core design notions for the onion routing implementation:
    - Notes: The script will take command line arguments for which branch to clone and what port to use.
 
 ### Meeting #4
-
-Code will be done by Wednesday November 15.
-Video deadline extended to November 24.
-
-Until the code is done, testing team will test raw packages. This includes getting the data, seeing how many machines can be used, how many messages can be sent and the time taken to send/receive the messages (os.time). Use wireshark to listen to ports.
+- Code will be done by Wednesday November 15.
+- Video deadline extended to November 24.
+- Until the code is done, testing team will test raw packages. This includes getting the data, seeing how many machines can be used, how many messages can be sent and the time taken to send/receive the messages (os.time).
+- Use wireshark to listen to ports.
