@@ -1,5 +1,8 @@
 Welcome to the Cebolla wiki!
 
-### The onion network has been implemented!
-This will need substantial testing. I have recorded myself doing some simple tests on the onion network to illustrate how to deploy the onion network, how to do the 'establishment process', and how to ultimately send messages through the network. The video came out to be quite long, because I was typing guides as I went. You can probably skip ahead quite often to avoid waiting for me to type. That being said, the video goes over the usage of the onion network (as it stands for now) from start to finish, so it should be a decent example of how the network can be used and tested. Here it is:
+### The base onion routing system is complete!
+We now have a nice client that allows users to send messages without worrying about setting up the virtual circuit, creating onions, or encrypting data. Now that the routers, the client, and the encryption are all implemented and working together, the base system can be tested. I made an asciicast showing how the system works, check it out here:
+[![asciicast](https://asciinema.org/a/n9TnvBPk4jJ5V628v6Du1TNY3.png)](https://asciinema.org/a/n9TnvBPk4jJ5V628v6Du1TNY3)
+
+If you're feeling nostalgic, the older, manual virtual circuit establishment and onioning without encryption process can be seen here:
 [![asciicast](https://asciinema.org/a/GTWGjs0dWWW2MQvToC6VBhHj0.png)](https://asciinema.org/a/GTWGjs0dWWW2MQvToC6VBhHj0)
