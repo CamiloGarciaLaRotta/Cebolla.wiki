@@ -49,3 +49,11 @@ Core design notions for the onion routing implementation:
 - Video deadline extended to November 24.
 - Until the code is done, testing team will test raw packages. This includes getting the data, seeing how many machines can be used, how many messages can be sent and the time taken to send/receive the messages (os.time).
 - Use wireshark to listen to ports.
+
+### Meeting #5
+- Tests that should be done
+  1. Encryption: use Tshark to show perspective as someone from outside
+  2. Make python scripts for timing
+  3. Does it expand to multiple clients
+  4. Length of message
+- Video scripts should done by Monday evening
